@@ -42,6 +42,40 @@
                 <span asp-validation-for="Book.AuthorID" class="text-danger"></span>
             </div>
             <div class="form-group">
+                <label asp-for="Book.CategoryID" class="control-label">Categories</label>
+                <select asp-for="Book.CategoryID" class="form-control" asp-items="ViewBag.CategoryID">
+                </select>
+                <span asp-validation-for="Book.CategoryID" class="text-danger"></span>
+            </div>
+            <div class="form-group>"
+                <div class="tabel">
+                    <table>
+                        <tr>
+                            @{
+                                int cnt = 0;
+
+                                foreach(var cat in Model.AssignedCategoryDataList)
+                                {
+                                    if (cnt++ % 3 == 0)
+                                    {
+                                        @:</tr><tr>
+                                    }
+                                    @:<td>
+                                    <input type="checkbox" 
+                                           name="selectedCategories" 
+                                           value="@cat.CategoryID" 
+                                           @(Html.Raw(cat.Assigned ?
+                                                "checked=\"checked\"" : "")) />
+                                                @cat.CategoryID @: @cat.Name
+                                            @: </td>
+                                }
+                            @:</tr>
+                            }
+                            </table>
+                        </div>
+                </div>
+
+            <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
             </div>
         </form>

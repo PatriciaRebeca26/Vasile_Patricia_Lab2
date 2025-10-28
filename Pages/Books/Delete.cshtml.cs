@@ -35,10 +35,12 @@ namespace Vasile_Patricia_Lab2.Pages.Books
             {
                 return NotFound();
             }
-            else
-            {
-                Book = book;
-            }
+
+            Book = await _context.Book
+            .Include(b => b.Author)
+            .Include(b => b.Publisher)
+            .FirstOrDefaultAsync(m => m.ID == id);
+           
             return Page();
         }
 
