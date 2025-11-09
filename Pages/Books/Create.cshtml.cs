@@ -22,18 +22,11 @@ namespace Vasile_Patricia_Lab2.Pages.Books
 
         public IActionResult OnGet()
         {
-            var authorList = _context.Author.Select(x => new
-            {
-                x.ID,
-                FullName = x.LastName + " " + x.FirstName
-            })
-                ;
+
             ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "Id", "PublisherName");
             ViewData["AuthorID"] = new SelectList(_context.Set<Author>(), "ID", "FullName");
 
-            var book = new Book();
-            book.BookCategories = new List<BookCategory>();
-
+            var book = new Book { BookCategories = new List<BookCategory>() };
             PopulateAssignedCategoryData(_context, book);
 
             return Page();

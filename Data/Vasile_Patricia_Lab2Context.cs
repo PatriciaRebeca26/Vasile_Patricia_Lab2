@@ -14,9 +14,12 @@ namespace Vasile_Patricia_Lab2.Data
         {
         }
 
-        public DbSet<Vasile_Patricia_Lab2.Models.Book> Book { get; set; } = default!;
-        public DbSet<Vasile_Patricia_Lab2.Models.Publisher> Publisher { get; set; } = default!;
-        public DbSet<Vasile_Patricia_Lab2.Models.Author> Author { get; set; } = default!;
-        public DbSet<Vasile_Patricia_Lab2.Models.Category> Category { get; set; } = default!;
+        public DbSet<Book> Book { get; set; } = default!;
+        public DbSet<Publisher> Publisher { get; set; } = default!;
+        public DbSet<Author> Author { get; set; } = default!;
+        public DbSet<Category> Category { get; set; } = default!;
+        public DbSet<Member> Member { get; set; } = default!;
+        public DbSet<Borrowing> Borrowing { get; set; } = default!;
     }
 }
+

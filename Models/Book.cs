@@ -26,6 +26,7 @@ namespace Vasile_Patricia_Lab2.Models
         public int? CategoryID { get; set; }
         public Category? Category { get; set; }
         
+        public ICollection<Borrowing>? Borrowings { get; set; }
         public ICollection<BookCategory>? BookCategories { get; set; }
     }
 }

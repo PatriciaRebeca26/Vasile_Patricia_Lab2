@@ -29,7 +29,7 @@ namespace Vasile_Patricia_Lab2.Pages.Books
 
         public async Task OnGetAsync(int? id, int? categoryID, string sortOrder, string searchString)
         {
-            BookD = new BookData();
+            BookD = new BookData(); 
 
             TitleSort = String.IsNullOrEmpty(sortOrder) ? "title_desc" : "";
             AuthorSort = sortOrder == "author" ? "author_desc" : "author";
@@ -66,8 +66,7 @@ namespace Vasile_Patricia_Lab2.Pages.Books
                     BookD.Books = BookD.Books.OrderByDescending(s => s.Title);
                     break;
                 case "author_desc":
-                    BookD.Books = BookD.Books.OrderByDescending(s =>
-                   s.Author.FullName);
+                    BookD.Books = BookD.Books.OrderByDescending(s => s.Author.FullName);
                     break;
                 case "author":
                     BookD.Books = BookD.Books.OrderBy(s => s.Author.FullName);
