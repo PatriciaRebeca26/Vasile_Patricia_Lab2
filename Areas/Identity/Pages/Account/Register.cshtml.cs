@@ -122,11 +122,6 @@ namespace Vasile_Patricia_Lab2.Areas.Identity.Pages.Account
             returnUrl ??= Url.Content("~/");
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
 
-            if (!ModelState.IsValid)
-            {
-                return Page();
-            }
-
             var user = CreateUser();
 
             await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
@@ -140,24 +135,22 @@ namespace Vasile_Patricia_Lab2.Areas.Identity.Pages.Account
             if (result.Succeeded)
             {
                 _logger.LogInformation("User created a new account with password.");
-
-                // Salvează Member DOAR după ce userul a fost creat
-                var memberToSave = Member ?? new Member();
-                memberToSave.Email = Input.Email;
-                _context.Member.Add(memberToSave);
-                await _context.SaveChangesAsync();
-
-                var userId = await _userManager.GetUserIdAsync(user);
+                var userID = await _userManager.GetUserIdAsync(user);
                 var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
                 code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
-                var callbackUrl = Url.Page(
-                    "/Account/ConfirmEmail",
-                    pageHandler: null,
-                    values: new { area = "Identity", userId = userId, code = code, returnUrl = returnUrl },
-                    protocol: Request.Scheme);
+                var callbackUrl = Url.Page("/Account/ConfirmEmail",
+                                            pageHandler: null,
+                                            values: new
+                                            {
+                                                area = "Identity",
+                                                userID = userID,
+                                                code = code,
+                                                returnUrl = returnUrl
+                                            },
+                                            protocol: Request.Scheme);
 
-                await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
-                    $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                await _emailSender.SendEmailAsync(Input.Email, "Confirm your Email!",
+                    $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here. </a>");
 
                 if (_userManager.Options.SignIn.RequireConfirmedAccount)
                 {
@@ -169,13 +162,6 @@ namespace Vasile_Patricia_Lab2.Areas.Identity.Pages.Account
                     return LocalRedirect(returnUrl);
                 }
             }
-
-            // dacă nu a reușit, pune erorile în ModelState și reafișează pagina
-            foreach (var error in result.Errors)
-            {
-                ModelState.AddModelError(string.Empty, error.Description);
-            }
-
             return Page();
 
         }
